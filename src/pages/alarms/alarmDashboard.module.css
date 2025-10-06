@@ -1,0 +1,9 @@
+@media screen and (max-width : 800px) {
+    .table-container{
+        flex-wrap: wrap;
+    }
+
+    .alarm-table{
+        width: 100% !important;
+    }
+}

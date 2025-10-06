@@ -1,0 +1,30 @@
+@media screen and (max-width:750px) {
+    .box-Members {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+
+    .IutputName {
+        width: 100% !important;
+        border-top: 1px solid #BCBFC2;
+        padding: 30px;
+    }
+
+}
+
+
+
+.label-site-ID {
+    height: max-content;
+    position: absolute;
+    background-color: #FFFFFF;
+    left: 14px;
+    top: -8px;
+}
+
+
+.bg-1-4 {
+    background-color: rgba(24, 25, 27, .04);
+}

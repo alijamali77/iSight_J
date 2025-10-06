@@ -1,0 +1,130 @@
+.menue {
+    position: fixed;
+    width: calc(6.5vw + 152.5px);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    background-color: #FFFFFF;
+    z-index: 10;
+    transition: .3s linear;
+    border-right: 1px solid var(--Semantics-Outline-outline0, #F2F2F3);
+}
+
+.menue.close {
+    opacity: 0;
+    transform: translateX(-100%);
+}
+
+.sidebar-header {
+    padding: 26px 20px 30px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar-header--logo {
+    width: 40px;
+    height: 20px;
+}
+
+
+.sidebar-links {
+    font-size: calc(0.25vw + 10px);
+    padding-inline: calc(.2vw + 10px);
+}
+
+.sidebar-links-item {
+    width: 100%;
+    border-radius: 16px;
+    cursor: pointer;
+    position: relative;
+}
+
+.sidebar-links-item:not(.dropdown) {
+    transition: 0.5s ease-in-out;
+}
+
+.sidebar-links-item:not(:is(.dropdown , .active)):hover,
+.sidebar-links-item:not(:is(.dropdown , .active)):active {
+    width: 100%;
+    background-color: rgba(255, 216, 20, 0.3);
+}
+
+.sidebar-links-item.active {
+    background-color: #FFCB05;
+}
+
+.sidebar-links-item-list {
+    max-height: 0;
+    transition: .3s;
+    overflow: hidden;
+    opacity: 0;
+}
+
+.sidebar-links-item-list.open {
+    opacity: 1;
+    max-height: calc(3 * (1.4vw + 36.2px));
+}
+
+.sidebar-links-item-content {
+    padding: calc(.6vw + 8px) calc(.4vw + 8px);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar-footer {
+    display: flex;
+    flex-direction: column;
+
+    width: calc(8.5vw + 122.5px);
+    height: 248px;
+    top: 734px;
+    gap: 0px;
+    opacity: 0.16px;
+    z-index: 1;
+}
+
+.sidebar-footer p {
+    margin-top: -60px;
+    padding-left: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 25.2px;
+    color: var(--Semantics-Text-on-surface-secondary, #44474B);
+}
+
+.sidebar-footer p>span {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 19.8px;
+    color: var(--Semantics-Text-on-surface-tertiary, #BCBFC2);
+
+}
+
+.sidebar-footer img {
+    margin-bottom: 0;
+    opacity: 0.5;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+
+}
+
+
+
+
+@media screen and (max-width:750px) {
+    .sidebar-header {
+        padding-bottom: 20px;
+    }
+
+    .sidebar-header--logo {
+        display: none;
+    }
+
+}

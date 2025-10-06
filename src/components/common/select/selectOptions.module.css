@@ -1,0 +1,193 @@
+/*************************
+ * پایه‌ی قبلی (دست‌نخورده)
+ *************************/
+.select-container {
+    position: relative;
+    width: 100%;
+    min-height: calc(0.8vw + 48.8px);
+}
+
+.selected-item-box{
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.label-site-ID {
+    height: max-content;
+    position: absolute;
+    background-color: #FFFFFF;
+    left: 14px;
+    top: -8px;
+}
+
+.select-container-btn {
+    width: 100%;
+    min-height: calc(0.8vw + 48.8px);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 14px;
+    border-radius: 15px;
+    background-color: transparent;
+    border: 1px solid #D7D9DB;
+    cursor: pointer;
+}
+
+.select-container-btn:hover{
+    border: 1px solid #0060df;
+}
+
+/* لیست قدیمی (بدون سرچ): باز/بسته شدن با scale روی خود لیست */
+.select-container.open > .select-list {
+    transform: scaleY(1);
+    z-index: 10;
+}
+
+/* استایل لیست قدیمی (بدون سرچ) */
+.select-list {
+    list-style: none;
+    border-radius: 5px;
+
+    position: absolute;
+    left: 0;
+    top: 100%;
+
+    width: 100%;
+    max-height: 150px;
+    overflow-y: auto;
+
+    box-shadow: 0 0 2px rgba(128,128,128,.5);
+
+    transform-origin: top;
+    transform: scaleY(0);
+    transition: 0.3s;
+}
+
+.select-item {
+    border: 1px solid #D7D9DB;
+    background-color: white;
+    padding: 8px;
+}
+
+.select-item.bg-primary-50{
+    background-color: var(--color-primary-50);
+}
+
+.select-item:first-child {
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+}
+
+.select-item:last-child {
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+}
+
+.box-select-container {
+    width: 313px;
+    height: 60px;
+
+    padding: 14px 12px;
+
+    border-radius: 16px;
+    border: 1px solid var(--Semantics-Outline-outline1, #D7D9DB);
+
+    gap: 5px;
+}
+
+
+/****************************************
+ * نسخه‌ی جدید با سرچ داخلی (Backwards-compatible)
+ * فقط وقتی کامپوننت، div.select-dropdown رو رندر کنه فعال می‌شه
+ ****************************************/
+
+/* کل دراپ‌داون (سرچ + لیست) مطلق و انیمیت شود */
+.select-dropdown {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: 0.3s;
+  z-index: 10;
+
+  background: #fff;
+  box-shadow: 0 0 2px rgba(128,128,128,.5);
+  border-radius: 5px;
+  overflow: hidden; /* گوشه‌های گرد روی کل بلوک (سرچ + لیست) */
+}
+
+/* باز شدن dropdown جدید */
+.select-container.open > .select-dropdown {
+  transform: scaleY(1);
+}
+
+/* نوار سرچ بالای لیست (ثابت بماند موقع اسکرول) */
+.select-search-wrap {
+  position: sticky;
+  top: 0;
+  padding: 8px 10px;
+  border-bottom: 1px solid #eee;
+  background: #fff;
+  z-index: 1;
+}
+
+.select-search-input {
+  width: 100%;
+  outline: none;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+}
+
+/* وقتی داخل dropdown هستیم، خود ul دیگر absolute/animated نباشد */
+.select-dropdown .select-list {
+  position: static;
+  left: auto;
+  top: auto;
+
+  width: 100%;
+  max-height: 150px;
+  overflow-y: auto;
+
+  box-shadow: none;     /* سایه روی خود dropdown اعمال شده */
+  border-radius: 0;     /* گردی گوشه‌ها روی dropdown است */
+
+  transform: none;      /* انیمیشن روی dropdown انجام می‌شود */
+  transition: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* آیتم‌ها همان قبلی بمانند */
+.select-dropdown .select-item {
+  border: 1px solid #D7D9DB;
+  border-left: none;
+  border-right: none;
+  background-color: white;
+  padding: 8px;
+}
+
+/* چون بالای لیست نوار سرچ داریم، لبه‌ی بالا نیازی به border-top-radius ندارد */
+.select-dropdown .select-item:first-child {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  border-top: none;
+}
+
+/* گوشه‌ی پایین همچنان گرد بماند */
+.select-dropdown .select-item:last-child {
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+
+/* وضعیت خالی هنگام سرچ */
+.select-empty {
+  padding: 10px 12px;
+  color: #9aa0a6;
+  cursor: default;
+}

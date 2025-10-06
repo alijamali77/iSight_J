@@ -1,0 +1,61 @@
+.body-wrapper {
+    width: calc(100vw - 6.5vw - 152.5px);
+    margin-left: auto;
+    padding-inline: 4vw;
+    transition: .3s;
+    background-color: #F2F2F3;
+    min-height: 100vh;
+
+}
+
+.body-wrapper.expend {
+    width: 100vw;
+}
+
+.hamburger-btn {
+    width: 24px;
+    height: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.hamburger-btn.hidden {
+    display: none;
+}
+
+
+.hamburger-btn.header-btn>.hamburger-btn-line {
+    background-color: black;
+}
+
+
+.hamburger-btn-line {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background-color: #D4D4D4;
+}
+
+@media screen and (max-width:1200px) {
+    .body-wrapper {
+        width: 100vw;
+    }
+
+    .hamburger-btn.header-btn>.hamburger-btn-line {
+        background-color: #D4D4D4;
+    }
+}
+
+
+@media screen and (max-width:750px) {
+    .body-wrapper {
+        padding-inline: calc(2vw + 15px);
+    }
+
+    .main {
+        width: 100%;
+        height: 100%;
+        flex-direction: column;
+    }
+}

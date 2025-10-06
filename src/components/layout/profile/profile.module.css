@@ -1,0 +1,60 @@
+.Profile {
+    width: 315px;
+
+    top: 83px;
+    left: 1135px;
+    border-radius: 20px;
+    background-color: #FFFFFF;
+
+
+}
+
+.togle-container {
+    display: flex;
+    align-items: center;
+}
+
+.btn-reject:hover{
+    background-color: #ffdd53 !important;
+}
+
+
+
+.togle-container input[type="checkbox"] {
+    width: 44px;
+    height: 24px;
+    cursor: pointer;
+    position: relative;
+    background-color: gray;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    transition: all 0.5s ease-in-out;
+    border-radius: 2.5rem;
+
+}
+
+
+
+.togle-container input[type="checkbox"]::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: absolute;
+    transition: all 0.5s ease-in-out;
+    top: 50%;
+    border-radius: 50%;
+    left: 5px;
+    background-color: aliceblue;
+    transform: translateY(-50%);
+}
+
+.togle-container input:checked[type="checkbox"] {
+    background-color: var(--primary, #FFCB05);
+}
+
+.togle-container input:checked[type="checkbox"]::before {
+    left: calc(100% - 5px);
+    transform: translate(-100% , -50%);
+}

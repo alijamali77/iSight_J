@@ -1,0 +1,47 @@
+
+
+.input {
+  padding: var(--Small14) var(--Small20) var(--Small14) var(--Small20);
+  gap: var(--Small8);
+  border-radius: 10px;
+
+  background-color: white;
+  border: 1px solid #0f050547;
+  width: calc(8.2vw + 312.2px);
+  height: calc(0.8vw + 48.8px);
+  padding-left: 45px;
+}
+
+.w-input{
+  width: calc(8.2vw + 300.2px);
+}
+
+.input-label {
+  position: absolute;
+  top: 0;
+  left: 7px;
+  transform: translateY(-60%);
+
+  font-size: medium;
+
+  width: max-content;
+  padding:2px 8px;
+  
+  color: var(--Semantics-Text-on-surface-secondary, #44474B);
+  background-color: white;
+}
+
+.input-icon {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+}
+
+.eye {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}

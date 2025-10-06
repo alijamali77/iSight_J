@@ -1,0 +1,44 @@
+.submit-btn {
+    position: relative;
+    width: calc(8vw + 280px);
+    height: calc(0.8vw + 48.8px);
+    border-radius: 120px;
+    background-color: #FFCB05;
+    color: #18191B;
+    border: none;
+    margin-bottom: 20px;
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.submit-btn:not(:disabled):hover {
+    background-color: #FFCB0566;
+}
+
+.submit-btn:disabled{
+    opacity: .4;
+    cursor: initial;
+    color: rgba(0,0,0,0);
+}
+
+.submit-btn:disabled::before{
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50% , -50%);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1px solid #18191B;
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+    animation: loading-rotate 1.5s infinite ease-in-out;
+}
+
+@keyframes loading-rotate {
+    from{
+        transform: translate(-50% , -50%) rotate(-1turn) ;
+    }
+  }

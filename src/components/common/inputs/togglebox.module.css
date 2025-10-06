@@ -1,0 +1,68 @@
+
+
+.checkbox-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 16px;
+    min-width: max-content;
+    gap: 10px;
+    padding-inline: 12px;
+    color: black;
+    cursor: pointer;
+    user-select: none;
+}
+
+
+.checkbox-container.active {
+    border-color: #FFCB05;
+}
+
+
+
+.togle-container {
+    display: flex;
+    align-items: center;
+}
+
+
+
+
+.togle-container input[type="checkbox"] {
+    width: 44px;
+    height: 24px;
+    cursor: pointer;
+    position: relative;
+    background-color: #D7D9DB;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    transition: all 0.5s ease-in-out;
+    border-radius: 2.5rem;
+
+}
+
+
+
+.togle-container input[type="checkbox"]::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: absolute;
+    transition: all 0.5s ease-in-out;
+    top: 50%;
+    border-radius: 50%;
+    left: 5px;
+    background-color: aliceblue;
+    transform: translateY(-50%);
+}
+
+.togle-container input:checked[type="checkbox"] {
+    background-color: var(--primary, #FFCB05);
+}
+
+.togle-container input:checked[type="checkbox"]::before {
+    left: calc(100% - 5px);
+    transform: translate(-100% , -50%);
+}

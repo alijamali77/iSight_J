@@ -1,0 +1,44 @@
+.header {
+    padding-block: 20px;
+
+}
+
+.header__right img {
+    width: 32px;
+    height: 32px;
+    top: 24px;
+    border-radius: 50%;
+}
+
+
+.modal-container{
+    position: absolute;
+    top: 100%;
+    right: 20px;
+}
+
+@media screen and (max-width:750px) {
+
+    .header {
+        background-color: #FFFFFF;
+        padding: 8px;
+        margin-bottom: 16px;
+        width: calc(100% + 4vw + 30px);
+        margin-inline: calc(-2vw - 15px);
+    }
+}
+
+@media screen and (max-width : 400px) {
+    .modal-container{
+        position: fixed;
+        top: initial;
+        right: initial;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #FFFFFF;
+    }
+}
